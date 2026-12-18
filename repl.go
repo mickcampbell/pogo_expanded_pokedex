@@ -1,0 +1,66 @@
+package main
+
+import "strings"
+import "bufio"
+import "os"
+import "fmt"
+
+
+
+type cliCommand struct {
+	name			string
+	description		string
+	callback		func() error
+}
+
+func getCommand() map[string]cliCommand {
+	return map[string]cliCommand {
+		"help": {
+			name:			"help",
+			description:	"How to use the Pokedex",
+			callback:		commandHelp,
+		},
+		"exit": {
+			name:			"exit",
+			description:	"Exit the Pokedex",
+			callback:		commandExit,
+		},
+	}
+}
+
+func cleanInput(text string) []string {
+	
+	cleanString := strings.Fields(strings.ToLower(text))
+
+	return cleanString
+}
+
+func startRepl() {
+	scanner := bufio.NewScanner(os.Stdin)
+
+	for {
+		fmt.Print("Pokedex > ")
+
+		scanner.Scan()
+		input := scanner.Text()
+
+		cleanScanner := cleanInput(input)
+
+		if len(cleanScanner) == 0 {
+			continue
+		}
+
+		// fmt.Printf("Your command was: %s\n", cleanScanner[0])
+
+		cmd, exists := getCommand()[cleanScanner[0]]
+		if exists {
+			err := cmd.callback()
+			if err != nil {
+				fmt.Println(err)
+			}
+		} else {
+			fmt.Println("Unknown command")
+		}
+	}
+}
+

@@ -5,12 +5,16 @@ import "bufio"
 import "os"
 import "fmt"
 
+type configState struct {
+	commands	map[string]cliCommand
+	mapRef		int
 
+}
 
 type cliCommand struct {
 	name			string
 	description		string
-	callback		func() error
+	callback		func(c *configState) error
 }
 
 func getCommand() map[string]cliCommand {
@@ -19,6 +23,11 @@ func getCommand() map[string]cliCommand {
 			name:			"help",
 			description:	"How to use the Pokedex",
 			callback:		commandHelp,
+		},
+		"map": {
+			name:			"map",
+			description:	"Map of the Pokemon world",
+			callback:		commandMap,
 		},
 		"exit": {
 			name:			"exit",
@@ -35,7 +44,7 @@ func cleanInput(text string) []string {
 	return cleanString
 }
 
-func startRepl() {
+func startRepl(c *configState) {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
@@ -54,7 +63,7 @@ func startRepl() {
 
 		cmd, exists := getCommand()[cleanScanner[0]]
 		if exists {
-			err := cmd.callback()
+			err := cmd.callback(c)
 			if err != nil {
 				fmt.Println(err)
 			}

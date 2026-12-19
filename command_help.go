@@ -1,9 +1,8 @@
 package main
 
 import "fmt"
-// import "errors"
 
-func commandHelp() error {
+func commandHelp(c *configState) error {
 	fmt.Printf("Welcome to the Pokedex!\nUsage:\n\n")
 
 	for _, cmd := range getCommand() {

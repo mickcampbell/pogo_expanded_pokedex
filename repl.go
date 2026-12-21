@@ -7,7 +7,8 @@ import "fmt"
 
 type configState struct {
 	commands	map[string]cliCommand
-	mapRef		int
+	mapNext		*string
+	mapPrev		*string
 
 }
 
@@ -26,8 +27,13 @@ func getCommand() map[string]cliCommand {
 		},
 		"map": {
 			name:			"map",
-			description:	"Map of the Pokemon world",
+			description:	"List of next locations in the Pokemon world",
 			callback:		commandMap,
+		},
+		"mapb": {
+			name:			"mapb",
+			description:	"List of previous locations the Pokemon world",
+			callback:		commandMapb,
 		},
 		"exit": {
 			name:			"exit",

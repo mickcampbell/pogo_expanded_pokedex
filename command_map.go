@@ -1,8 +1,9 @@
 package main
 
-import "github.com/mickcampbell/pogo_expanded_pokedex/internal/pokeapi"
-
-import "fmt"
+import (
+	"github.com/mickcampbell/pogo_expanded_pokedex/internal/pokeapi"
+	"fmt"
+)
 
 func commandMap(c *configState) error {
 	// fmt.Printf("Next Locations in Pokemon\n")

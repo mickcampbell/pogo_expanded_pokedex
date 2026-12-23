@@ -1,9 +1,11 @@
 package pokeapi
 
-import "net/http"
-import "fmt"
-import "io"
-import "encoding/json"
+import (
+	"net/http"
+	"fmt"
+	"io"
+	"encoding/json"
+)
 
 func genericPokeAPI(e string) (*http.Response, error) {
 	resp, err := http.Get(e)

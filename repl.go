@@ -1,9 +1,11 @@
 package main
 
-import "strings"
-import "bufio"
-import "os"
-import "fmt"
+import (
+	"strings"
+	"bufio"
+	"os"
+	"fmt"
+)
 
 type configState struct {
 	commands	map[string]cliCommand

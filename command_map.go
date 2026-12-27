@@ -5,8 +5,12 @@ import (
 	"fmt"
 )
 
-func commandMap(c *configState) error {
+func commandMap(c *configState, arguements ...string) error {
 	// fmt.Printf("Next Locations in Pokemon\n")
+
+	if len(arguements) > 0 {
+		return fmt.Errorf("Too many arguements for Map")
+	}
 
 	err := mapCaller(c, "next")
 
@@ -17,7 +21,12 @@ func commandMap(c *configState) error {
 	return nil
 }
 
-func commandMapb(c *configState) error {
+func commandMapb(c *configState, arguements ...string) error {
+
+	if len(arguements) > 0 {
+		return fmt.Errorf("Too many arguements for Map")
+	}
+
 	if c.mapPrev == nil {
 		fmt.Printf("you're on the first page\n")
 	} else {
@@ -40,7 +49,7 @@ func mapCaller(c *configState, d string) error {
 	if d == "prev" {
 		m = c.mapPrev
 	}
-	loc, err := pokeapi.LocationListPokeAPI(m)
+	loc, err := pokeapi.LocationListPokeAPI(c.apiClient, m)
 
 	if err != nil {
 		return err

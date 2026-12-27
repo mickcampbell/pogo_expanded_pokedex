@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github.com/mickcampbell/pogo_expanded_pokedex/internal/pokeapi"
 	"strings"
 	"bufio"
 	"os"
@@ -9,6 +10,8 @@ import (
 
 type configState struct {
 	commands	map[string]cliCommand
+	apiClient	*pokeapi.Client
+	pokedex		map[string]pokemon
 	mapNext		*string
 	mapPrev		*string
 
@@ -17,7 +20,24 @@ type configState struct {
 type cliCommand struct {
 	name			string
 	description		string
-	callback		func(c *configState) error
+	callback		func(c *configState, arguements ...string) error
+}
+
+type pokemon struct {
+	name	string
+	baseexp	int
+	caught	bool
+	height	int
+	weight	int
+	types	[]string
+	stats	struct {
+		HP		int
+		Atk		int
+		Def		int
+		SpAtk	int
+		SpDef	int
+		Speed	int
+	}
 }
 
 func getCommand() map[string]cliCommand {
@@ -26,6 +46,11 @@ func getCommand() map[string]cliCommand {
 			name:			"help",
 			description:	"How to use the Pokedex",
 			callback:		commandHelp,
+		},
+		"pokedex": {
+			name:			"pokedex",
+			description:	"List the contents of your Pokedex",
+			callback:		commandPokedex,
 		},
 		"map": {
 			name:			"map",
@@ -36,6 +61,21 @@ func getCommand() map[string]cliCommand {
 			name:			"mapb",
 			description:	"List of previous locations the Pokemon world",
 			callback:		commandMapb,
+		},
+		"explore": {
+			name:			"explore",
+			description:	"List the Pokemon available in the area",
+			callback:		commandExplore,
+		},
+		"catch": {
+			name:			"catch",
+			description:	"Try and catch a Pokemon",
+			callback:		commandCatch,
+		},
+		"inspect": {
+			name:			"catch",
+			description:	"Inspect a Pokemon that you have seen or caught",
+			callback:		commandInspect,
 		},
 		"exit": {
 			name:			"exit",
@@ -71,7 +111,8 @@ func startRepl(c *configState) {
 
 		cmd, exists := getCommand()[cleanScanner[0]]
 		if exists {
-			err := cmd.callback(c)
+			arguements := cleanScanner[1:]
+			err := cmd.callback(c, arguements...)
 			if err != nil {
 				fmt.Println(err)
 			}
